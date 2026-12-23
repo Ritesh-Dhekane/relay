@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relay demo · try the form, see the inbox</title>
+    <meta name="description" content="Try the Relay contact form and look at a read-only sample of the admin inbox. Sample data, nothing is saved." />
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+      body { margin: 0; background: #f6f7f9; color: #16181d; line-height: 1.6; }
+      main { max-width: 760px; margin: 0 auto; padding: 40px 16px 120px; }
+      .card { background: #fff; border: 1px solid #e2e5ea; border-radius: 16px; padding: 24px; margin: 24px 0; }
+      .badge { display: inline-block; background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; border-radius: 999px; padding: 2px 12px; font-size: 0.85rem; font-weight: 600; }
+      article { border: 1px solid #e2e5ea; border-radius: 8px; padding: 12px; margin: 12px 0; }
+      article.unread { border-color: #0a7; background: #f3fbf8; }
+      .meta { color: #5b6370; font-size: 13px; }
+      pre { white-space: pre-wrap; word-break: break-word; font: inherit; margin: 8px 0 0; }
+      a { color: #0f766e; }
+      relay-form { --relay-accent: #0f766e; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #0f1115; color: #eef0f3; }
+        .card { background: #171a20; border-color: #2a2f38; }
+        article { border-color: #2a2f38; }
+        article.unread { border-color: #2dd4bf; background: #11221f; }
+        .meta { color: #9aa2ae; }
+        a { color: #2dd4bf; }
+        .badge { background: #3a2a05; color: #fde68a; }
+        relay-form { --relay-bg: #171a20; --relay-surface: #0f1115; --relay-text: #eef0f3; --relay-muted: #9aa2ae; --relay-line: #2a2f38; --relay-accent: #2dd4bf; --relay-accent-ink: #062b28; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="../">&larr; Relay</a></p>
+      <h1>Relay demo</h1>
+      <p>Two parts: the form your visitors see, and the inbox you would see. Nothing here is sent to a server.</p>
+
+      <h2>1. The form</h2>
+      <div class="card">
+        <relay-form source="relay-demo" kind="contact" heading="Try it" intro="Messages go to a demo number and address, so nothing reaches anyone."
+          fields="name,email,phone,company,topic,budget,timeline,message"
+          whatsapp="910000000000" email="demo@example.com" greeting="Hello," subject="Relay demo"></relay-form>
+      </div>
+
+      <h2>2. The admin inbox</h2>
+      <p><span class="badge">Sample data &mdash; nothing is saved</span> Read-only preview of the admin portal, which shows messages stored by the Relay API.</p>
+      <div id="list"></div>
+    </main>
+    <script>
+      // Made-up submissions: example.com addresses and +91 90000 0000x numbers only.
+      const messages = [
+        { source: 'portfolio', kind: 'contact', page: '/contact', at: '2026-12-22T09:14:00+05:30', read: false, name: 'Asha Example', company: 'Example Traders', email: 'asha@example.com', phone: '+91 90000 00001', topic: 'Website for a small shop', budget: '50k-1L', timeline: '1 month', message: 'Hi, we run a small shop and want a simple catalogue site with WhatsApp ordering. Can we talk this week?' },
+        { source: 'streakline', kind: 'feedback', page: '/habits', at: '2026-12-21T18:40:00+05:30', read: false, name: 'Ravi Sample', email: 'ravi@example.com', message: 'Love the streak view. Could the weekly summary also show missed days?' },
+        { source: 'portfolio', kind: 'contact', page: '/projects/relay', at: '2026-12-20T11:02:00+05:30', read: true, name: 'Meera Demo', company: 'Demo Studio', phone: '+91 90000 00002', topic: 'Talk about Relay', message: 'We want the same contact form on three client sites. Is there a hosted option?' },
+        { source: 'testflare', kind: 'support', page: '/a/acme-shop', at: '2026-12-18T15:25:00+05:30', read: true, email: 'support-test@example.com', message: 'The install page shows the old build after I upload a new one. Do I need to refresh?' },
+      ]
+      const list = document.getElementById('list')
+      const add = (el, tag, text, cls) => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; el.append(n) }
+      for (const m of messages) {
+        const a = document.createElement('article')
+        if (!m.read) a.className = 'unread'
+        list.append(a)
+        add(a, 'div', [m.source, m.kind, m.page, new Date(m.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + (m.read ? '' : ' · unread')].join(' · '), 'meta')
+        add(a, 'div', [m.name, m.company, m.email, m.phone].filter(Boolean).join(' · '))
+        if (m.topic) add(a, 'strong', m.topic)
+        if (m.budget || m.timeline) add(a, 'div', [m.budget, m.timeline].filter(Boolean).join(' · '), 'meta')
+        add(a, 'pre', m.message)
+      }
+    </script>
+    <script src="../v1/relay.js" defer></script>
+  </body>
+</html>
