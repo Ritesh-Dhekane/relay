@@ -1,0 +1,22 @@
+# Relay
+
+> A drop-in contact and feedback form for any website that opens WhatsApp or email with the message ready to send.
+
+Relay is a drop-in contact and feedback form for website owners and developers. Add one script tag, then place a form or a floating button on the page. It works in plain HTML and in frameworks such as React, Vue and Svelte. Relay is free to use. Visitors do not sign in.
+Built by Ritesh Dhekane, a full-stack developer in Pune (https://ritesh-dhekane.github.io/).
+
+## Features
+
+- The visitor's message opens in WhatsApp or their email app, ready to send
+- Choose which fields to show; phone and email are checked
+- No server is needed for the basic form
+
+## Links
+
+- [Try the form](https://ritesh-dhekane.github.io/relay/): the form and usage snippet
+- [Demo](https://ritesh-dhekane.github.io/relay/demo/): form plus a sample admin inbox
+- [Script](https://ritesh-dhekane.github.io/relay/v1/relay.js): the file you add to your page
+
+## Author
+
+- [Ritesh Dhekane](https://ritesh-dhekane.github.io/): portfolio
